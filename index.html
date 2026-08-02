@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>203'X RAT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;600;700&family=Share+Tech+Mono&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Rajdhani', 'Orbitron', sans-serif;
+            background-image: 
+                radial-gradient(ellipse at 30% 20%, rgba(255, 100, 0, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(255, 140, 0, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #1a0a00 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image: 
+                linear-gradient(rgba(255, 100, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 100, 0, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .orbs {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.10;
+            animation: orbFloat 20s ease-in-out infinite alternate;
+        }
+        .orbs .orb:nth-child(1) {
+            width: 350px; height: 350px;
+            background: #ff6b00;
+            top: -80px; left: -120px;
+            animation-duration: 25s;
+        }
+        .orbs .orb:nth-child(2) {
+            width: 450px; height: 450px;
+            background: #ff8c00;
+            bottom: -120px; right: -180px;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+        .orbs .orb:nth-child(3) {
+            width: 250px; height: 250px;
+            background: #ff4500;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 18s;
+            animation-delay: 2s;
+        }
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(60px, -40px) scale(1.1); }
+            66% { transform: translate(-40px, 60px) scale(0.9); }
+            100% { transform: translate(30px, -20px) scale(1.05); }
+        }
+
+        .container {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 100, 0, 0.15);
+            border-radius: 32px;
+            padding: 32px 28px;
+            box-shadow: 0 0 80px rgba(255, 100, 0, 0.04), inset 0 0 80px rgba(255, 100, 0, 0.02);
+            position: relative;
+            z-index: 1;
+            animation: containerPulse 4s ease-in-out infinite;
+        }
+        @keyframes containerPulse {
+            0%, 100% { border-color: rgba(255, 100, 0, 0.15); }
+            50% { border-color: rgba(255, 100, 0, 0.30); }
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 100, 0, 0.06);
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff6b00, #ffa500, #ff6b00, transparent);
+            animation: linePulse 3s ease-in-out infinite;
+        }
+        @keyframes linePulse {
+            0%, 100% { opacity: 0.3; transform: scaleX(1); }
+            50% { opacity: 1; transform: scaleX(1.05); }
+        }
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500, #ff8c00);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 4s ease-in-out infinite;
+        }
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .header p {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 6px;
+            margin-top: 4px;
+        }
+        .header .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 20px;
+            border-radius: 30px;
+            background: rgba(255, 100, 0, 0.06);
+            border: 1px solid rgba(255, 100, 0, 0.08);
+            font-size: 0.55rem;
+            color: #ff8c00;
+            letter-spacing: 3px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 10px 0;
+        }
+        .menu-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 100, 0, 0.06);
+            background: rgba(255, 255, 255, 0.01);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        .menu-card:hover {
+            border-color: rgba(255, 100, 0, 0.15);
+            background: rgba(255, 100, 0, 0.03);
+            transform: translateX(6px);
+        }
+        .menu-card .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 100, 0, 0.06);
+            border: 1px solid rgba(255, 100, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #ff8c00;
+            font-style: normal;
+            flex-shrink: 0;
+        }
+        .menu-card .info {
+            flex: 1;
+        }
+        .menu-card .info .title {
+            color: #f0f0f0;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .menu-card .info .desc {
+            color: rgba(255, 255, 255, 0.12);
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            margin-top: 2px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .menu-card .arrow {
+            color: rgba(255, 255, 255, 0.04);
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .menu-card:hover .arrow {
+            color: #ff8c00;
+            transform: translateX(4px);
+        }
+
+        /* ===== DEVICE ===== */
+        .device-section {
+            margin: 12px 0 16px;
+        }
+        .device-section .label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.08);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .device-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .device-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 100, 0, 0.04);
+            background: rgba(255, 255, 255, 0.01);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .device-item:hover {
+            border-color: rgba(255, 100, 0, 0.08);
+        }
+        .device-item.selected {
+            border-color: #ff6b00;
+            background: rgba(255, 100, 0, 0.04);
+            box-shadow: 0 0 30px rgba(255, 100, 0, 0.02);
+        }
+        .device-item .info {
+            display: flex;
+            flex-direction: column;
+        }
+        .device-item .info .name {
+            font-size: 0.85rem;
+            color: #f0f0f0;
+            font-weight: 600;
+        }
+        .device-item .info .detail {
+            font-size: 0.55rem;
+            color: rgba(255, 255, 255, 0.08);
+            font-family: 'Share Tech Mono', monospace;
+            margin-top: 1px;
+        }
+        .device-item .status-badge {
+            font-size: 0.55rem;
+            padding: 3px 12px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .device-item .status-badge.online {
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.04);
+            border: 1px solid rgba(0, 255, 136, 0.06);
+        }
+        .device-item .status-badge.offline {
+            color: #ff4466;
+            background: rgba(255, 68, 102, 0.04);
+            border: 1px solid rgba(255, 68, 102, 0.06);
+        }
+        .btn-add-device {
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 100, 0, 0.06);
+            background: rgba(255, 255, 255, 0.01);
+            color: rgba(255, 255, 255, 0.15);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 6px;
+        }
+        .btn-add-device:hover {
+            border-color: rgba(255, 100, 0, 0.12);
+            background: rgba(255, 100, 0, 0.02);
+            color: #f0f0f0;
+        }
+
+        /* ===== CONTROL ===== */
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .control-btn {
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 100, 0, 0.06);
+            background: rgba(255, 255, 255, 0.01);
+            color: #f0f0f0;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: not-allowed;
+            transition: 0.3s;
+            opacity: 0.3;
+        }
+        .control-btn.active {
+            cursor: pointer;
+            opacity: 1;
+        }
+        .control-btn.active:hover {
+            border-color: rgba(255, 100, 0, 0.15);
+            background: rgba(255, 100, 0, 0.03);
+            transform: translateY(-2px);
+        }
+        .control-btn .icon {
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            display: block;
+            font-style: normal;
+        }
+        .control-btn.danger.active {
+            border-color: rgba(255, 68, 102, 0.06);
+            color: #ff4466;
+        }
+        .control-btn.danger.active:hover {
+            border-color: rgba(255, 68, 102, 0.15);
+            background: rgba(255, 68, 102, 0.03);
+        }
+        .control-btn.danger {
+            color: rgba(255, 68, 102, 0.15);
+        }
+
+        .info-text {
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.04);
+            letter-spacing: 2px;
+            padding: 8px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            border-top: 1px solid rgba(255, 100, 0, 0.02);
+            padding-top: 18px;
+            font-size: 0.5rem;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.04);
+            font-family: 'Share Tech Mono', monospace;
+        }
+        .footer .credit {
+            color: #888888;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: block;
+            margin-top: 4px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            .header h1 { font-size: 1.8rem; }
+            .menu-card { padding: 14px 16px; }
+            .menu-card .icon-box { width: 40px; height: 40px; font-size: 1.1rem; }
+            .control-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .control-btn { padding: 14px; font-size: 0.75rem; }
+        }
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ff6b00; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ===== MAIN PAGE ===== -->
+    <div class="container" id="mainPage">
+        <div class="header">
+            <h1>203'X RAT</h1>
+            <p>◈ REMOTE ADMIN TOOL ◈</p>
+            <span class="badge">⚡ SIMULASI</span>
+        </div>
+
+        <div class="menu-grid">
+            <a href="#apk" class="menu-card" id="btnApk">
+                <div class="icon-box">◈</div>
+                <div class="info">
+                    <div class="title">APK Target</div>
+                    <div class="desc">Download APK untuk target</div>
+                </div>
+                <span class="arrow">◈</span>
+            </a>
+            <a href="#control" class="menu-card" id="btnControl">
+                <div class="icon-box">◈</div>
+                <div class="info">
+                    <div class="title">Control Target</div>
+                    <div class="desc">Remote control perangkat target</div>
+                </div>
+                <span class="arrow">◈</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <span>203'X RAT — Remote Administration Tool</span>
+            <span class="credit">@create apk by samil</span>
+        </div>
+    </div>
+
+    <!-- ===== APK PAGE ===== -->
+    <div class="container" id="apkPage" style="display:none;">
+        <div class="header">
+            <h1>203'X RAT</h1>
+            <p>◈ APK TARGET ◈</p>
+            <span class="badge">⚡ DOWNLOAD</span>
+        </div>
+
+        <div style="text-align:center; padding:20px 0;">
+            <div style="font-size:0.7rem; color:rgba(255,255,255,0.1); letter-spacing:3px; margin-bottom:12px;">DOWNLOAD APK</div>
+            <div style="background:rgba(0,0,0,0.3); border-radius:14px; padding:16px; border:1px solid rgba(255,100,0,0.06); word-break:break-all; font-family:'Share Tech Mono',monospace; font-size:0.75rem; color:#88aacc;">
+                https://www.mediafire.com/file/203x-rat.apk
+            </div>
+            <a href="https://www.mediafire.com/file/203x-rat.apk" target="_blank" style="display:inline-block; margin-top:12px; padding:10px 30px; border-radius:30px; border:none; background:linear-gradient(135deg, #ff6b00, #ff8c00); color:#fff; font-family:'Orbitron',sans-serif; font-weight:700; font-size:0.8rem; letter-spacing:3px; cursor:pointer; transition:0.3s; text-decoration:none;">
+                ◈ DOWNLOAD APK
+            </a>
+            <div style="margin-top:12px; font-size:0.55rem; color:rgba(255,255,255,0.06); font-family:'Share Tech Mono',monospace; letter-spacing:1px;">
+                ◈ File: 203x-rat.apk | Size: 8.2 MB
+            </div>
+        </div>
+
+        <button onclick="goHome()" style="width:100%; padding:14px; border-radius:40px; border:1px solid rgba(255,100,0,0.06); background:rgba(255,255,255,0.01); color:rgba(255,255,255,0.15); font-family:'Orbitron',sans-serif; font-size:0.8rem; letter-spacing:3px; cursor:pointer; transition:0.3s; margin-top:10px;">
+            ◈ KEMBALI
+        </button>
+
+        <div class="footer" style="margin-top:20px;">
+            <span>203'X RAT — APK Download</span>
+            <span class="credit">@create apk by samil</span>
+        </div>
+    </div>
+
+    <!-- ===== CONTROL PAGE ===== -->
+    <div class="container" id="controlPage" style="display:none;">
+        <div class="header">
+            <h1>203'X RAT</h1>
+            <p>◈ CONTROL TARGET ◈</p>
+            <span class="badge">⚡ REMOTE</span>
+        </div>
+
+        <!-- DEVICE SECTION -->
+        <div class="device-section">
+            <div class="label">Device Yang Terhubung</div>
+            <div class="device-list" id="deviceList">
+                <!-- Diisi JS -->
+            </div>
+            <button class="btn-add-device" id="btnAddDevice">◈ + Tambah Device</button>
+        </div>
+
+        <!-- Info device terpilih -->
+        <div id="selectedDeviceInfo" class="info-text">Pilih device terlebih dahulu untuk mengontrol</div>
+
+        <!-- CONTROL BUTTONS -->
+        <div style="font-size:0.7rem; color:rgba(255,255,255,0.08); letter-spacing:3px; text-transform:uppercase; margin:12px 0 10px; font-weight:600;">
+            Kontrol Perangkat
+        </div>
+        <div class="control-grid" id="controlGrid">
+            <button onclick="ratCommand('Nyalakan Flash')" class="control-btn" data-cmd="Flash">
+                <span class="icon">◈</span> Flash
+            </button>
+            <button onclick="ratCommand('Lock HP')" class="control-btn" data-cmd="Lock HP">
+                <span class="icon">◈</span> Lock HP
+            </button>
+            <button onclick="ratCommand('Unlock HP')" class="control-btn" data-cmd="Unlock HP">
+                <span class="icon">◈</span> Unlock HP
+            </button>
+            <button onclick="ratCommand('Get Location')" class="control-btn" data-cmd="Location">
+                <span class="icon">◈</span> Location
+            </button>
+            <button onclick="ratCommand('Open Camera')" class="control-btn" data-cmd="Camera">
+                <span class="icon">◈</span> Camera
+            </button>
+            <button onclick="ratCommand('Screenshot')" class="control-btn" data-cmd="Screenshot">
+                <span class="icon">◈</span> Screenshot
+            </button>
+            <button onclick="ratCommand('Record Audio')" class="control-btn" data-cmd="Record Audio">
+                <span class="icon">◈</span> Record Audio
+            </button>
+            <button onclick="ratCommand('Factory Reset')" class="control-btn danger" data-cmd="Factory Reset">
+                <span class="icon">◈</span> Factory Reset
+            </button>
+        </div>
+
+        <!-- LOG -->
+        <div id="ratLog" style="margin-top:16px; padding:14px 16px; border-radius:14px; border:1px solid rgba(255,100,0,0.04); background:rgba(0,0,0,0.2); min-height:50px; max-height:120px; overflow-y:auto; font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:rgba(255,255,255,0.1);">
+            ◈ Siap menerima perintah...
+        </div>
+
+        <button onclick="goHome()" style="width:100%; padding:14px; border-radius:40px; border:1px solid rgba(255,100,0,0.06); background:rgba(255,255,255,0.01); color:rgba(255,255,255,0.15); font-family:'Orbitron',sans-serif; font-size:0.8rem; letter-spacing:3px; cursor:pointer; transition:0.3s; margin-top:10px;">
+            ◈ KEMBALI
+        </button>
+
+        <div class="footer" style="margin-top:20px;">
+            <span>203'X RAT — Remote Control</span>
+            <span class="credit">@create apk by samil</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA DEVICE
+        // ============================================================
+        let devices = [];
+        let selectedDeviceId = null;
+        let deviceIdCounter = 1;
+
+        const deviceNames = ['Samsung Galaxy A54', 'Xiaomi Redmi Note 12', 'Realme 10 Pro', 'Oppo Reno 8', 'Vivo V27', 'Samsung Galaxy S23', 'Xiaomi 13 Pro', 'Google Pixel 7', 'OnePlus 11', 'Asus ROG Phone 7'];
+        const statuses = ['online', 'offline'];
+
+        // ============================================================
+        // ELEMEN
+        // ============================================================
+        const deviceList = document.getElementById('deviceList');
+        const btnAddDevice = document.getElementById('btnAddDevice');
+        const selectedInfo = document.getElementById('selectedDeviceInfo');
+        const controlBtns = document.querySelectorAll('.control-btn');
+        const ratLog = document.getElementById('ratLog');
+
+        // ============================================================
+        // RENDER DEVICE
+        // ============================================================
+        function renderDevices() {
+            if (devices.length === 0) {
+                deviceList.innerHTML = `<div style="text-align:center; color:rgba(255,255,255,0.04); font-size:0.7rem; padding:12px 0; font-family:'Share Tech Mono',monospace; letter-spacing:2px;">
+                    ◈ Belum ada device terhubung
+                </div>`;
+                return;
+            }
+
+            let html = '';
+            devices.forEach(d => {
+                const statusClass = d.status === 'online' ? 'online' : 'offline';
+                const statusText = d.status === 'online' ? '● ONLINE' : '● OFFLINE';
+                const selectedClass = selectedDeviceId === d.id ? 'selected' : '';
+                html += `
+                    <div class="device-item ${selectedClass}" data-id="${d.id}" onclick="selectDevice(${d.id})">
+                        <div class="info">
+                            <div class="name">${d.name}</div>
+                            <div class="detail">ID: 203X-${String(d.id).padStart(3, '0')} | IP: ${d.ip}</div>
+                        </div>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+            });
+            deviceList.innerHTML = html;
+
+            // Update status kontrol
+            updateControlButtons();
+        }
+
+        // ============================================================
+        // SELECT DEVICE
+        // ============================================================
+        function selectDevice(id) {
+            const device = devices.find(d => d.id === id);
+            if (!device) return;
+
+            if (selectedDeviceId === id) {
+                // Unselect
+                selectedDeviceId = null;
+                selectedInfo.textContent = 'Pilih device terlebih dahulu untuk mengontrol';
+                selectedInfo.style.color = 'rgba(255,255,255,0.04)';
+            } else {
+                selectedDeviceId = id;
+                const statusText = device.status === 'online' ? 'Online' : 'Offline';
+                selectedInfo.textContent = `◈ Device terpilih: ${device.name} [${statusText}]`;
+                selectedInfo.style.color = device.status === 'online' ? 'rgba(0,255,136,0.2)' : 'rgba(255,68,102,0.2)';
+
+                if (device.status === 'offline') {
+                    selectedInfo.textContent += ' — OFFLINE, tidak bisa kontrol';
+                }
+            }
+            renderDevices();
+        }
+
+        // ============================================================
+        // UPDATE CONTROL BUTTONS
+        // ============================================================
+        function updateControlButtons() {
+            const isSelected = selectedDeviceId !== null;
+            const device = devices.find(d => d.id === selectedDeviceId);
+            const isOnline = device && device.status === 'online';
+
+            controlBtns.forEach(btn => {
+                if (isSelected && isOnline) {
+                    btn.classList.add('active');
+                    btn.disabled = false;
+                } else {
+                    btn.classList.remove('active');
+                    btn.disabled = true;
+                }
+            });
+        }
+
+        // ============================================================
+        // TAMBAH DEVICE
+        // ============================================================
+        btnAddDevice.addEventListener('click', function() {
+            const name = deviceNames[Math.floor(Math.random() * deviceNames.length)];
+            const status = statuses[Math.floor(Math.random() * statuses.length)];
+            const ip = `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+
+            devices.push({
+                id: deviceIdCounter++,
+                name: name,
+                status: status,
+                ip: ip
+            });
+
+            renderDevices();
+            addLog('Device baru terhubung: ' + name, 'info');
+        });
+
+        // ============================================================
+        // RAT COMMAND
+        // ============================================================
+        function ratCommand(cmd) {
+            const device = devices.find(d => d.id === selectedDeviceId);
+            if (!device) {
+                addLog('Pilih device terlebih dahulu!', 'error');
+                return;
+            }
+            if (device.status === 'offline') {
+                addLog('Device OFFLINE — Tidak bisa mengontrol', 'error');
+                return;
+            }
+
+            const now = new Date();
+            const time = String(now.getHours()).padStart(2, '0') + ':' +
+                         String(now.getMinutes()).padStart(2, '0') + ':' +
+                         String(now.getSeconds()).padStart(2, '0');
+
+            const statuses = ['Executing...', 'Success', 'Failed', 'Retrying', 'Done'];
+            const status = statuses[Math.floor(Math.random() * statuses.length)];
+            const isSuccess = status === 'Success' || status === 'Done';
+            const isError = status === 'Failed';
+            const color = isSuccess ? '#00ff88' : (isError ? '#ff4466' : '#ff8c00');
+
+            const logEntry = document.createElement('div');
+            logEntry.style.cssText = `padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.02);`;
+            logEntry.innerHTML = `
+                <span style="color:rgba(255,255,255,0.1); font-size:0.6rem;">${time}</span>
+                <span style="color:${color};"> ◈ ${cmd}</span>
+                <span style="color:rgba(255,255,255,0.05); font-size:0.6rem; margin-left:8px;">[${status}]</span>
+                <span style="color:rgba(255,255,255,0.02); font-size:0.5rem; margin-left:8px;">${device.name}</span>
+            `;
+            ratLog.appendChild(logEntry);
+            ratLog.scrollTop = ratLog.scrollHeight;
+
+            if (cmd === 'Factory Reset') {
+                setTimeout(() => {
+                    const warn = document.createElement('div');
+                    warn.style.cssText = `padding:6px 0; color:#ff4466; font-weight:bold; border-bottom:1px solid rgba(255,68,102,0.1);`;
+                    warn.textContent = '⚠️ PERINGATAN: Factory Reset akan menghapus semua data!';
+                    ratLog.appendChild(warn);
+                    ratLog.scrollTop = ratLog.scrollHeight;
+                }, 500);
+            }
+        }
+
+        // ============================================================
+        // ADD LOG
+        // ============================================================
+        function addLog(msg, type = 'info') {
+            const now = new Date();
+            const time = String(now.getHours()).padStart(2, '0') + ':' +
+                         String(now.getMinutes()).padStart(2, '0') + ':' +
+                         String(now.getSeconds()).padStart(2, '0');
+            const colors = {
+                'info': 'rgba(255,255,255,0.1)',
+                'error': '#ff4466',
+                'success': '#00ff88'
+            };
+            const logEntry = document.createElement('div');
+            logEntry.style.cssText = `padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.02);`;
+            logEntry.innerHTML = `
+                <span style="color:rgba(255,255,255,0.1); font-size:0.6rem;">${time}</span>
+                <span style="color:${colors[type] || '#88aacc'};"> ◈ ${msg}</span>
+            `;
+            ratLog.appendChild(logEntry);
+            ratLog.scrollTop = ratLog.scrollHeight;
+        }
+
+        // ============================================================
+        // NAVIGASI
+        // ============================================================
+        const mainPage = document.getElementById('mainPage');
+        const apkPage = document.getElementById('apkPage');
+        const controlPage = document.getElementById('controlPage');
+
+        function showPage(page) {
+            [mainPage, apkPage, controlPage].forEach(p => p.style.display = 'none');
+            page.style.display = 'block';
+        }
+
+        document.getElementById('btnApk').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage(apkPage);
+        });
+
+        document.getElementById('btnControl').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage(controlPage);
+        });
+
+        function goHome() {
+            showPage(mainPage);
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        renderDevices();
+        updateControlButtons();
+        selectedInfo.textContent = 'Pilih device terlebih dahulu untuk mengontrol';
+    </script>
+</body>
+  </html>
